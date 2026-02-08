@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PMDB Search</title>
+</head>
+<body>
+
+<h2>Property Master Search</h2>
+
+<form method="get">
+    <input
+        type="text"
+        name="q"
+        value="{{ query }}"
+        placeholder="Search name, phone, project, unit"
+        style="width: 300px;"
+    >
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Customer</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Project</th>
+        <th>Unit</th>
+        <th>Profile</th>
+    </tr>
+
+    {% for r in records %}
+    <tr>
+        <td>{{ r.customer.name }}</td>
+        <td>{{ r.phone }}</td>
+        <td>{{ r.email }}</td>
+        <td>{{ r.project_name }}</td>
+        <td>{{ r.unit_number }}</td>
+        <td>
+            <a href="/customers/{{ r.customer.id }}/">
+                View
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No results found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

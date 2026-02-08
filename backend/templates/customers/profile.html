@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Profile</title>
+</head>
+<body>
+
+<h2>Customer Profile</h2>
+
+<h3>Customer Details</h3>
+<ul>
+    <li><strong>Name:</strong> {{ customer.name }}</li>
+    <li><strong>Phone:</strong> {{ customer.phone }}</li>
+    <li><strong>Email:</strong> {{ customer.email }}</li>
+    <li><strong>Nationality:</strong> {{ customer.nationality }}</li>
+</ul>
+
+<hr>
+
+<h3>Properties</h3>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Project</th>
+        <th>Unit</th>
+        <th>Property Type</th>
+        <th>Registration Date</th>
+    </tr>
+
+    {% for p in properties %}
+    <tr>
+        <td>{{ p.project_name }}</td>
+        <td>{{ p.unit_number }}</td>
+        <td>{{ p.property_type }}</td>
+        <td>{{ p.registration_date }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No properties found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/search/">← Back to Search</a>
+
+</body>
+</html>
